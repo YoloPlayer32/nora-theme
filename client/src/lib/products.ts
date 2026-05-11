@@ -34,6 +34,8 @@ export interface Product {
   reviewCount: number;
   heroImage: string;
   images: string[];
+  imageLabels: string[];
+  beforeAfterImage: string;
   variants: ProductVariant[];
   bundles: BundleOption[];
   benefits: string[];
@@ -58,10 +60,14 @@ export const products: Product[] = [
     images: [
       "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-classic-hero-aTZGbnHkqPEmtqUaazY7oV.webp",
       "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-all-Xd8atYvqCxqcidwWY8GSgR.webp",
-      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-before-after-legs-5n5pEUi9EnyFYHPaqb9ZkF.webp",
-      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-bamboo-travel-khWw7x6AxVAKPMfkueZCHD.webp",
-      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-toeless-office-AxxgGNfrimBdrg5h5cY6Rj.webp",
+      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-detail-close-3yNwWXyLaLjHcSktDncET7.webp",
+      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-lifestyle-office-2FTVGqveuvpSkvqhqiBdLj.webp",
+      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-travel-suitcase-cyZUkcjePy6yteAY5D9Pz6.webp",
+      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-size-comparison-8b4FXrjxS2SsjXk39xAuwk.webp",
+      "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-materials-nnt6Fc6gCejUtun4qfV5cq.webp",
     ],
+    imageLabels: ["Lifestyle", "Produktübersicht", "Detailaufnahme", "Büro", "Reisen", "Größenvergleich", "Materialien"],
+    beforeAfterImage: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-before-after-legs-5n5pEUi9EnyFYHPaqb9ZkF.webp",
     variants: [
       // Classic Collection - Standard Full Socks
       { id: "classic-pink", name: "Classic - Soft Pink", color: "#E6A0B4", price: 49.99, image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-all-Xd8atYvqCxqcidwWY8GSgR.webp", inStock: true, type: "classic" },

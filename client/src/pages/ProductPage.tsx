@@ -8,7 +8,7 @@ import NotFound from "./NotFound";
 /**
  * NØRA Product Page
  * Design: Premium Scandinavian Minimalism
- * Features: Bundle System, Variant Selection, Sticky CTA, Social Proof, Image Gallery
+ * Features: Bundle System, Variant Selection, Sticky CTA, Social Proof, Image Gallery, Before/After Section
  */
 
 export default function ProductPage() {
@@ -97,6 +97,13 @@ export default function ProductPage() {
                 </div>
               )}
             </div>
+
+            {/* Image Label */}
+            {product.imageLabels && product.imageLabels[selectedImageIndex] && (
+              <p className="text-center text-sm font-semibold text-primary">
+                {product.imageLabels[selectedImageIndex]}
+              </p>
+            )}
 
             {/* Thumbnail Gallery */}
             {product.images.length > 1 && (
@@ -285,6 +292,50 @@ export default function ProductPage() {
             ))}
           </div>
         </section>
+
+        {/* Before/After Transformation Section */}
+        {product.beforeAfterImage && (
+          <section className="py-16 border-t">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div>
+                <h2 className="text-3xl font-bold mb-4">Sichtbare Ergebnisse ab Tag 1</h2>
+                <p className="text-lg text-muted-foreground mb-6">
+                  Tausende von Frauen berichten von sofortigen Verbesserungen nach dem ersten Tragen.
+                </p>
+                <ul className="space-y-3">
+                  <li className="flex items-start gap-3">
+                    <Check className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold">Reduzierte Schwellungen</p>
+                      <p className="text-sm text-muted-foreground">Innerhalb der ersten 24 Stunden spürbar</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold">Leichtere Beine</p>
+                      <p className="text-sm text-muted-foreground">Weniger Müdigkeit und Schwere</p>
+                    </div>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <Check className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                    <div>
+                      <p className="font-semibold">Bessere Durchblutung</p>
+                      <p className="text-sm text-muted-foreground">Verbesserte Zirkulation den ganzen Tag</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div className="rounded-lg overflow-hidden shadow-lg">
+                <img
+                  src={product.beforeAfterImage}
+                  alt="Before/After Transformation"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Comparison Table */}
         <section className="py-16 border-t">
