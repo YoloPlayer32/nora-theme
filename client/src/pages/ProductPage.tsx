@@ -21,6 +21,8 @@ export default function ProductPage() {
   const [quantity, setQuantity] = useState(1);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
+  const [lightboxImageIndex, setLightboxImageIndex] = useState(0);
 
   if (!product) {
     return <NotFound />;
@@ -36,6 +38,23 @@ export default function ProductPage() {
 
   const handleNextImage = () => {
     setSelectedImageIndex((prev) => (prev + 1) % product.images.length);
+  };
+
+  const handleLightboxPrev = () => {
+    setLightboxImageIndex((prev) => (prev - 1 + product.images.length) % product.images.length);
+  };
+
+  const handleLightboxNext = () => {
+    setLightboxImageIndex((prev) => (prev + 1) % product.images.length);
+  };
+
+  const openLightbox = (index: number) => {
+    setLightboxImageIndex(index);
+    setIsLightboxOpen(true);
+  };
+
+  const closeLightbox = () => {
+    setIsLightboxOpen(false);
   };
 
   return (
@@ -63,12 +82,18 @@ export default function ProductPage() {
           {/* Product Gallery */}
           <div className="space-y-4">
             {/* Main Image with Navigation */}
-            <div className="relative aspect-square bg-secondary rounded-lg overflow-hidden group">
+            <div className="relative aspect-square bg-secondary rounded-lg overflow-hidden group cursor-pointer" onClick={() => openLightbox(selectedImageIndex)}>
               <img
                 src={product.images[selectedImageIndex] || product.heroImage}
                 alt={product.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
+              {/* Click to Expand Hint */}
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="bg-white/90 px-4 py-2 rounded-lg text-sm font-semibold text-foreground">
+                  Klicke zum Vergrößern
+                </div>
+              </div>
               
               {/* Navigation Arrows */}
               {product.images.length > 1 && (
@@ -444,6 +469,58 @@ export default function ProductPage() {
           </div>
         </section>
       </div>
+
+      {/* Lightbox Modal */}
+      {isLightboxOpen && (
+        <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center" onClick={closeLightbox}>
+          <div className="relative w-full h-full flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
+            {/* Close Button */}
+            <button
+              onClick={closeLightbox}
+              className="absolute top-4 right-4 z-10 bg-white/20 hover:bg-white/30 text-white p-3 rounded-full transition"
+              aria-label="Schließen"
+            >
+              <X className="w-8 h-8" />
+            </button>
+
+            {/* Main Image */}
+            <div className="relative w-full h-full max-w-4xl max-h-screen flex items-center justify-center p-4">
+              <img
+                src={product.images[lightboxImageIndex]}
+                alt={`${product.name} ${lightboxImageIndex + 1}`}
+                className="max-w-full max-h-full object-contain"
+              />
+
+              {/* Navigation Arrows */}
+              {product.images.length > 1 && (
+                <>
+                  <button
+                    onClick={handleLightboxPrev}
+                    className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-4 rounded-full transition z-10"
+                    aria-label="Vorheriges Bild"
+                  >
+                    <ChevronLeft className="w-8 h-8" />
+                  </button>
+                  <button
+                    onClick={handleLightboxNext}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/30 text-white p-4 rounded-full transition z-10"
+                    aria-label="Nächstes Bild"
+                  >
+                    <ChevronRight className="w-8 h-8" />
+                  </button>
+                </>
+              )}
+
+              {/* Image Counter */}
+              {product.images.length > 1 && (
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/20 text-white px-4 py-2 rounded-full text-sm font-medium">
+                  {lightboxImageIndex + 1} / {product.images.length}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
