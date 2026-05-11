@@ -107,7 +107,7 @@ export default function Home() {
                     Jetzt entdecken
                   </Button>
                 </Link>
-                <Link href="/product/classic-collection">
+                <Link href="/about">
                   <Button
                     size="lg"
                     variant="outline"
