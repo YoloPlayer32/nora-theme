@@ -17,15 +17,13 @@ export default function About() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
         <div className="container flex items-center justify-between h-20">
-          <Link href="/">
-            <a className="flex items-center gap-2 cursor-pointer">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-300 to-pink-400 flex items-center justify-center">
-                <span className="text-white font-bold text-lg">Ø</span>
-              </div>
-              <span className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
-                NØRA
-              </span>
-            </a>
+          <Link href="/" className="flex items-center gap-2 cursor-pointer">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-300 to-pink-400 flex items-center justify-center">
+              <span className="text-white font-bold text-lg">Ø</span>
+            </div>
+            <span className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
+              NØRA
+            </span>
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <a href="/#products" className="text-gray-700 hover:text-pink-500 transition">
@@ -38,11 +36,9 @@ export default function About() {
               Bewertungen
             </a>
           </div>
-          <Link href="/product/classic-collection">
-            <Button className="bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white cursor-pointer">
-              Zum Produkt
-            </Button>
-          </Link>
+          <a href="/product/classic-collection" className="bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white px-6 py-2 rounded-lg font-semibold transition cursor-pointer inline-block">
+            Zum Produkt
+          </a>
         </div>
       </nav>
 
@@ -246,14 +242,9 @@ export default function About() {
           <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
             Schließen Sie sich über 240.000 zufriedenen Frauen an und entdecken Sie die Kraft von Premium-Kompressionssocken.
           </p>
-          <Link href="/product/classic-collection">
-            <Button
-              size="lg"
-              className="bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white cursor-pointer"
-            >
-              Jetzt Produkt entdecken
-            </Button>
-          </Link>
+          <a href="/product/classic-collection" className="inline-block px-8 py-3 bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white rounded-lg font-semibold transition cursor-pointer text-lg">
+            Jetzt Produkt entdecken
+          </a>
         </div>
       </section>
 
