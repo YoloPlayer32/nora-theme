@@ -88,12 +88,7 @@ export default function ProductPage() {
                 alt={product.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               />
-              {/* Click to Expand Hint */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <div className="bg-white/90 px-4 py-2 rounded-lg text-sm font-semibold text-foreground">
-                  Klicke zum Vergrößern
-                </div>
-              </div>
+
               
               {/* Navigation Arrows */}
               {product.images.length > 1 && (
