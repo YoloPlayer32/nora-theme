@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Star, Heart, Truck, Shield, Users } from "lucide-react";
+import { Link } from "wouter";
 
 /**
  * NØRA Homepage
@@ -212,24 +213,28 @@ export default function Home() {
             {[
               {
                 name: "Classic Collection",
+                slug: "classic-collection",
                 image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-TksZTfhsbDtyHXMiVj6emz.webp",
                 price: "€49,99",
                 badge: "Bestseller",
               },
               {
                 name: "Bamboo Collection",
+                slug: "bamboo-collection",
                 image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-benefits-comfort-2Gu7nj4F6buQKCQDZemBJ4.webp",
                 price: "€59,99",
                 badge: "Premium",
               },
               {
                 name: "Travel Collection",
+                slug: "travel-collection",
                 image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-lifestyle-travel-AAjQwWY998JywNZRHCWKWe.webp",
                 price: "€54,99",
                 badge: "Neu",
               },
               {
                 name: "Toeless Collection",
+                slug: "toeless-collection",
                 image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-TksZTfhsbDtyHXMiVj6emz.webp",
                 price: "€44,99",
                 badge: "Leicht",
