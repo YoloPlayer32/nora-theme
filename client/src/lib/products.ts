@@ -97,9 +97,9 @@ export const products: Product[] = [
       "Verbessert Durchblutung",
       "Ganztägiger Komfort",
       "Unterstützt müde Beine",
-      "Natürlich antibakteriell (Bamboo)",
-      "Perfekt für Reisen (Travel)",
-      "Ideal für offene Schuhe (Toeless)",
+      "Natürlich antibakteriell",
+      "Perfekt für Reisen",
+      "Ideal für offene Schuhe",
     ],
     features: [
       "15-20mmHg graduierte Kompression",
