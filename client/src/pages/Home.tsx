@@ -98,20 +98,24 @@ export default function Home() {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                <Button
-                  size="lg"
-                  className="nora-cta"
-                  style={{ backgroundColor: "oklch(0.62 0.18 0)" }}
-                >
-                  Jetzt entdecken
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="border-2 border-gray-300 hover:border-pink-400 hover:bg-pink-50"
-                >
-                  Mehr erfahren
-                </Button>
+                <Link href="/product/classic-collection">
+                  <Button
+                    size="lg"
+                    className="nora-cta"
+                    style={{ backgroundColor: "oklch(0.62 0.18 0)" }}
+                  >
+                    Jetzt entdecken
+                  </Button>
+                </Link>
+                <Link href="/product/classic-collection">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-2 border-gray-300 hover:border-pink-400 hover:bg-pink-50"
+                  >
+                    Mehr erfahren
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>
@@ -231,9 +235,11 @@ export default function Home() {
                   </p>
                   <div className="flex items-center justify-between">
                     <span className="text-2xl font-bold text-pink-600">Ab €44,99</span>
-                    <Button size="sm" className="bg-pink-500 hover:bg-pink-600">
-                      Jetzt entdecken
-                    </Button>
+                    <Link href="/product/classic-collection">
+                      <Button size="sm" className="bg-pink-500 hover:bg-pink-600">
+                        Jetzt entdecken
+                      </Button>
+                    </Link>
                   </div>
                 </div>
               </div>
