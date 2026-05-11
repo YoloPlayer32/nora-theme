@@ -88,7 +88,7 @@ export default function Home() {
                     ))}
                   </div>
                   <span className="text-sm text-gray-700">
-                    <strong>4.8/5</strong> • 16.000+ Bewertungen
+                    <strong>4.8/5</strong> • 34.800+ Bewertungen
                   </span>
                 </div>
                 <p className="text-gray-600">
@@ -204,69 +204,40 @@ export default function Home() {
         <div className="container">
           <div className="text-center mb-16">
             <h2 style={{ fontFamily: "'Playfair Display', serif" }} className="text-4xl md:text-5xl mb-4">
-              Unsere Kollektionen
+              NØRA Premium Collection
             </h2>
-            <p className="text-xl text-gray-600">Für jeden Lebensstil und jede Aktivität</p>
+            <p className="text-xl text-gray-600">Vier Varianten für jeden Lebensstil und jede Aktivität</p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                name: "Classic Collection",
-                slug: "classic-collection",
-                image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-TksZTfhsbDtyHXMiVj6emz.webp",
-                price: "€49,99",
-                badge: "Bestseller",
-              },
-              {
-                name: "Bamboo Collection",
-                slug: "bamboo-collection",
-                image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-benefits-comfort-2Gu7nj4F6buQKCQDZemBJ4.webp",
-                price: "€59,99",
-                badge: "Premium",
-              },
-              {
-                name: "Travel Collection",
-                slug: "travel-collection",
-                image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-lifestyle-travel-AAjQwWY998JywNZRHCWKWe.webp",
-                price: "€54,99",
-                badge: "Neu",
-              },
-              {
-                name: "Toeless Collection",
-                slug: "toeless-collection",
-                image: "https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-TksZTfhsbDtyHXMiVj6emz.webp",
-                price: "€44,99",
-                badge: "Leicht",
-              },
-            ].map((product, idx) => (
-              <div
-                key={idx}
-                className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group cursor-pointer"
-              >
-                <div className="relative overflow-hidden bg-gray-100 h-64">
+          <div className="max-w-3xl mx-auto">
+            <Link href="/product/classic-collection">
+              <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group cursor-pointer">
+                <div className="relative overflow-hidden bg-gray-100 h-80">
                   <img
-                    src={product.image}
-                    alt={product.name}
+                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-classic-hero-aTZGbnHkqPEmtqUaazY7oV.webp"
+                    alt="NØRA Premium Collection"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-4 right-4 bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                    {product.badge}
+                    Bestseller
                   </div>
                 </div>
-                <div className="p-6">
-                  <h3 style={{ fontFamily: "'Playfair Display', serif" }} className="text-lg font-semibold mb-2">
-                    {product.name}
+                <div className="p-8">
+                  <h3 style={{ fontFamily: "'Playfair Display', serif" }} className="text-2xl font-semibold mb-3">
+                    NØRA Premium Collection
                   </h3>
+                  <p className="text-gray-600 mb-4">
+                    Wähle zwischen Classic Full Socks, nachhaltiger Bamboo Eco, leichtem Travel Design oder zehenfreien Toeless Varianten. Alle mit Premium-Kompression und garantiertem Komfort.
+                  </p>
                   <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-pink-600">{product.price}</span>
+                    <span className="text-2xl font-bold text-pink-600">Ab €44,99</span>
                     <Button size="sm" className="bg-pink-500 hover:bg-pink-600">
-                      Wählen
+                      Jetzt entdecken
                     </Button>
                   </div>
                 </div>
               </div>
-            ))}
+            </Link>
           </div>
         </div>
       </section>
@@ -284,59 +255,55 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
-                title: "Buy 2, Get 1 Free",
-                savings: "€49,99 Ersparnisse",
+                name: "Buy 2, Get 1 Free",
+                quantity: "3 Paare • 1 kostenlos",
                 price: "€99,99",
+                savings: "€49,99",
                 badge: "Beliebt",
               },
               {
-                title: "Buy 3, Get 2 Free",
-                savings: "€149,99 Ersparnisse",
-                price: "€199,99",
+                name: "Buy 3, Get 2 Free",
+                quantity: "5 Paare • 2 kostenlos",
+                price: "€149,99",
+                savings: "€99,99",
                 badge: "Bestseller",
-                highlight: true,
+                popular: true,
               },
               {
-                title: "Buy 5, Get 3 Free",
-                savings: "€299,99 Ersparnisse",
-                price: "€399,99",
+                name: "Buy 5, Get 3 Free",
+                quantity: "8 Paare • 3 kostenlos",
+                price: "€249,99",
+                savings: "€149,99",
                 badge: "Beste Wahl",
               },
             ].map((bundle, idx) => (
               <div
                 key={idx}
-                className={`p-8 rounded-xl border-2 transition-all duration-300 ${
-                  bundle.highlight
-                    ? "border-pink-500 bg-gradient-to-br from-pink-50 to-white shadow-lg scale-105"
-                    : "border-gray-200 bg-white hover:border-pink-300"
+                className={`p-8 rounded-xl border-2 transition-all ${
+                  bundle.popular ? "border-pink-500 bg-pink-50" : "border-gray-200 bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between mb-4">
-                  <h3 style={{ fontFamily: "'Playfair Display', serif" }} className="text-2xl font-semibold">
-                    {bundle.title}
+                  <h3 style={{ fontFamily: "'Playfair Display', serif" }} className="text-xl font-semibold">
+                    {bundle.name}
                   </h3>
-                  <span className="bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  <span className={`px-3 py-1 rounded-full text-sm font-semibold ${bundle.popular ? "bg-pink-500 text-white" : "bg-gray-200 text-gray-700"}`}>
                     {bundle.badge}
                   </span>
                 </div>
-                <p className="text-gray-600 mb-4">{bundle.savings}</p>
-                <p className="text-3xl font-bold text-pink-600 mb-6">{bundle.price}</p>
-                <Button
-                  className={`w-full ${
-                    bundle.highlight
-                      ? "bg-pink-600 hover:bg-pink-700 text-white"
-                      : "bg-gray-200 hover:bg-gray-300 text-gray-800"
-                  }`}
-                >
-                  Zum Warenkorb
-                </Button>
+                <p className="text-gray-600 mb-4">{bundle.quantity}</p>
+                <div className="space-y-2 mb-6">
+                  <p className="text-3xl font-bold text-pink-600">{bundle.price}</p>
+                  <p className="text-sm text-green-600">Sparen: {bundle.savings}</p>
+                </div>
+                <Button className="w-full bg-pink-500 hover:bg-pink-600">Zum Warenkorb</Button>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Social Proof Section */}
+      {/* Reviews Section */}
       <section id="reviews" className="nora-section" style={{ backgroundColor: "oklch(0.98 0.001 60)" }}>
         <div className="container">
           <div className="text-center mb-16">
@@ -367,55 +334,35 @@ export default function Home() {
                 rating: 5,
               },
             ].map((review, idx) => (
-              <div key={idx} className="bg-white p-8 rounded-xl shadow-sm hover:shadow-lg transition-shadow">
+              <div key={idx} className="bg-white p-8 rounded-xl shadow-sm">
                 <div className="flex gap-1 mb-4">
                   {[...Array(review.rating)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
                   ))}
                 </div>
-                <p className="text-gray-700 mb-6 italic">"{review.text}"</p>
-                <div>
-                  <p className="font-semibold text-gray-900">{review.name}</p>
-                  <p className="text-sm text-gray-500">{review.age}</p>
-                </div>
+                <p className="text-gray-600 mb-4 italic">"{review.text}"</p>
+                <p className="font-semibold text-gray-900">{review.name}</p>
+                <p className="text-sm text-gray-500">{review.age}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Trust Badges Section */}
+      {/* Trust Badges */}
       <section className="nora-section bg-white">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             {[
-              {
-                icon: "🛡️",
-                title: "60-Tage Garantie",
-                description: "Vollständige Rückerstattung, wenn nicht zufrieden",
-              },
-              {
-                icon: "📞",
-                title: "24/7 Support",
-                description: "Unser Team antwortet innerhalb von 12 Stunden",
-              },
-              {
-                icon: "⭐",
-                title: "4.8/5 Sterne",
-                description: "Basierend auf 16.000+ Bewertungen",
-              },
-              {
-                icon: "🌍",
-                title: "Versand weltweit",
-                description: "Kostenlos ab €50 Bestellwert",
-              },
+              { icon: "🛡️", title: "60-Tage Garantie", desc: "Vollständige Rückerstattung, wenn nicht zufrieden" },
+              { icon: "📞", title: "24/7 Support", desc: "Unser Team antwortet innerhalb von 12 Stunden" },
+              { icon: "⭐", title: "4.8/5 Sterne", desc: "Basierend auf 34.800+ Bewertungen" },
+              { icon: "🌍", title: "Versand weltweit", desc: "Kostenlos ab €50 Bestellwert" },
             ].map((badge, idx) => (
-              <div key={idx} className="space-y-3">
-                <div className="text-4xl">{badge.icon}</div>
-                <h3 style={{ fontFamily: "'Playfair Display', serif" }} className="font-semibold text-lg">
-                  {badge.title}
-                </h3>
-                <p className="text-gray-600 text-sm">{badge.description}</p>
+              <div key={idx} className="text-center">
+                <p className="text-5xl mb-4">{badge.icon}</p>
+                <h3 className="font-semibold text-lg mb-2">{badge.title}</h3>
+                <p className="text-gray-600 text-sm">{badge.desc}</p>
               </div>
             ))}
           </div>
@@ -423,28 +370,27 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-16">
+      <footer className="bg-gray-900 text-white py-12">
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-full bg-pink-500 flex items-center justify-center">
-                  <span className="text-white font-bold">Ø</span>
-                </div>
-                <span className="text-xl font-bold">NØRA</span>
-              </div>
-              <p className="text-gray-400">Premium Kompressionssocken für Frauen</p>
+              <h4 className="font-semibold mb-4">NØRA</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li><a href="#" className="hover:text-white transition">Über uns</a></li>
+                <li><a href="#" className="hover:text-white transition">Karriere</a></li>
+                <li><a href="#" className="hover:text-white transition">Blog</a></li>
+              </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-4">Produkte</h4>
               <ul className="space-y-2 text-gray-400">
                 <li><a href="#" className="hover:text-white transition">Classic Collection</a></li>
-                <li><a href="#" className="hover:text-white transition">Bamboo Collection</a></li>
-                <li><a href="#" className="hover:text-white transition">Travel Collection</a></li>
+                <li><a href="#" className="hover:text-white transition">Bamboo Eco</a></li>
+                <li><a href="#" className="hover:text-white transition">Travel Light</a></li>
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Hilfe</h4>
+              <h4 className="font-semibold mb-4">Support</h4>
               <ul className="space-y-2 text-gray-400">
                 <li><a href="#" className="hover:text-white transition">Kontakt</a></li>
                 <li><a href="#" className="hover:text-white transition">Versand</a></li>
