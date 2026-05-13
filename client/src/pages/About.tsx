@@ -17,13 +17,8 @@ export default function About() {
       {/* Navigation */}
       <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gray-100">
         <div className="container flex items-center justify-between h-20">
-          <Link href="/" className="flex items-center gap-2 cursor-pointer">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-300 to-pink-400 flex items-center justify-center">
-              <span className="text-white font-bold text-lg">Ø</span>
-            </div>
-            <span className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
-              NØRA
-            </span>
+          <Link href="/" className="hover:opacity-80 transition">
+            <img src="/manus-storage/NØRA-horizontal_df4f937d.png" alt="NØRA Logo" className="h-12" />
           </Link>
           <div className="hidden md:flex items-center gap-8">
             <a href="/#products" className="text-gray-700 hover:text-pink-500 transition">
