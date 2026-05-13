@@ -62,8 +62,8 @@ export default function ProductPage() {
       {/* Navigation */}
       <nav className="sticky top-0 z-40 bg-white border-b border-border">
         <div className="container flex items-center justify-between h-16">
-          <a href="/" className="hover:opacity-80 transition">
-            <img src="/manus-storage/NØRA-horizontal_df4f937d.png" alt="NØRA Logo" className="h-10" />
+          <a href="/" className="text-xl font-bold text-primary">
+            Ø NØRA
           </a>
           <div className="flex items-center gap-4">
             <button className="p-2 hover:bg-secondary rounded-lg transition">
