@@ -230,7 +230,7 @@ export default function Home() {
                   NØRA Premium Collection
                 </h3>
                 <p className="text-gray-600 mb-4">
-                  Wähle zwischen Classic Full Socks, nachhaltiger Bamboo Eco, leichtem Travel Design oder zehenfreien Toeless Varianten. Alle mit Premium-Kompression und garantiertem Komfort.
+                  Wähle zwischen einer Vielfalt von Farben der Classic Full Socks. Mit Premium-Kompression und garantiertem Komfort.
                 </p>
                 <div className="flex items-center justify-between">
                   <span className="text-2xl font-bold text-pink-600">Ab €44,99</span>
