@@ -214,36 +214,34 @@ export default function Home() {
           </div>
 
           <div className="max-w-3xl mx-auto">
-            <Link href="/product/classic-collection">
-              <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group cursor-pointer">
-                <div className="relative overflow-hidden bg-gray-100 h-80">
-                  <img
-                    src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-classic-hero-aTZGbnHkqPEmtqUaazY7oV.webp"
-                    alt="NØRA Premium Collection"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute top-4 right-4 bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                    Bestseller
-                  </div>
+            <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 group cursor-pointer">
+              <Link href="/product/classic-collection" className="block relative overflow-hidden bg-gray-100 h-80">
+                <img
+                  src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-classic-hero-aTZGbnHkqPEmtqUaazY7oV.webp"
+                  alt="NØRA Premium Collection"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+                <div className="absolute top-4 right-4 bg-pink-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                  Bestseller
                 </div>
-                <div className="p-8">
-                  <h3 style={{ fontFamily: "'Playfair Display', serif" }} className="text-2xl font-semibold mb-3">
-                    NØRA Premium Collection
-                  </h3>
-                  <p className="text-gray-600 mb-4">
-                    Wähle zwischen Classic Full Socks, nachhaltiger Bamboo Eco, leichtem Travel Design oder zehenfreien Toeless Varianten. Alle mit Premium-Kompression und garantiertem Komfort.
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-bold text-pink-600">Ab €44,99</span>
-                    <Link href="/product/classic-collection">
-                      <Button size="sm" className="bg-pink-500 hover:bg-pink-600">
-                        Jetzt entdecken
-                      </Button>
-                    </Link>
-                  </div>
+              </Link>
+              <div className="p-8">
+                <h3 style={{ fontFamily: "'Playfair Display', serif" }} className="text-2xl font-semibold mb-3">
+                  NØRA Premium Collection
+                </h3>
+                <p className="text-gray-600 mb-4">
+                  Wähle zwischen Classic Full Socks, nachhaltiger Bamboo Eco, leichtem Travel Design oder zehenfreien Toeless Varianten. Alle mit Premium-Kompression und garantiertem Komfort.
+                </p>
+                <div className="flex items-center justify-between">
+                  <span className="text-2xl font-bold text-pink-600">Ab €44,99</span>
+                  <Link href="/product/classic-collection">
+                    <Button size="sm" className="bg-pink-500 hover:bg-pink-600">
+                      Jetzt entdecken
+                    </Button>
+                  </Link>
                 </div>
               </div>
-            </Link>
+            </div>
           </div>
         </div>
       </section>
