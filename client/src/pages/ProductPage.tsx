@@ -400,11 +400,11 @@ export default function ProductPage() {
             {[
               {
                 question: "Welche Größe sollte ich wählen?",
-                answer: "Bitte wähle deine Schuhgröße aus der Liste. Unsere Socken sind für verschiedene Schuhgrößen optimiert.",
+                answer: "Bitte wählen Sie Ihre Schuhgröße aus der Liste. Unsere Socken sind für verschiedene Schuhgrößen optimiert.",
               },
               {
                 question: "Wie oft sollte ich die Socken tragen?",
-                answer: "Für beste Ergebnisse empfehlen wir, die Socken täglich zu tragen, besonders wenn du lange stehst oder sitzt.",
+                answer: "Für beste Ergebnisse empfehlen wir, die Socken täglich zu tragen, besonders wenn Sie lange stehen oder sitzen.",
               },
               {
                 question: "Sind die Socken maschinenwaschbar?",
