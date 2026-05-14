@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Heart, ShoppingCart, Check, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { getProductBySlug } from "@/lib/products";
 import NotFound from "./NotFound";
+import { useCart } from "@/hooks/useCart";
+import { toast } from "sonner";
+import { CartDrawer } from "@/components/CartDrawer";
 
 /**
  * NØRA Product Page
@@ -23,6 +26,7 @@ export default function ProductPage() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
   const [lightboxImageIndex, setLightboxImageIndex] = useState(0);
+  const { addToCart } = useCart();
 
   if (!product) {
     return <NotFound />;
@@ -57,6 +61,30 @@ export default function ProductPage() {
     setIsLightboxOpen(false);
   };
 
+  const handleAddToCart = () => {
+    if (!selectedVariant || !selectedSize) {
+      toast.error("Bitte wählen Sie eine Farbe und Größe aus.");
+      return;
+    }
+
+    addToCart(
+      {
+        id: product.id,
+        name: `${product.name} - ${selectedBundle?.name || "Single"}`,
+        price: bundlePrice,
+        variant: selectedVariant.type || "classic",
+        color: selectedVariant.name,
+        image: product.images[0],
+      },
+      quantity
+    );
+
+    toast.success(`${quantity} x ${selectedVariant.name} wurde hinzugefügt.`);
+
+    // Reset quantity
+    setQuantity(1);
+  };
+
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
@@ -69,9 +97,7 @@ export default function ProductPage() {
             <button className="p-2 hover:bg-secondary rounded-lg transition">
               <Heart className="w-5 h-5" />
             </button>
-            <button className="p-2 hover:bg-secondary rounded-lg transition">
-              <ShoppingCart className="w-5 h-5" />
-            </button>
+            <CartDrawer />
           </div>
         </div>
       </nav>
@@ -266,7 +292,10 @@ export default function ProductPage() {
                 >
                   <Heart className={`w-5 h-5 ${isWishlisted ? "fill-current text-primary" : ""}`} />
                 </Button>
-                <Button className="flex-1 h-12 bg-primary hover:bg-primary/90 text-white font-semibold">
+                <Button
+                  onClick={handleAddToCart}
+                  className="flex-1 h-12 bg-primary hover:bg-primary/90 text-white font-semibold"
+                >
                   <ShoppingCart className="w-5 h-5 mr-2" />
                   Zum Warenkorb
                 </Button>

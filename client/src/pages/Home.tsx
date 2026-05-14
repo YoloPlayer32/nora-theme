@@ -1,6 +1,8 @@
+import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Star, Heart, Truck, Shield, Users } from "lucide-react";
 import { Link } from "wouter";
+import { CartDrawer } from "@/components/CartDrawer";
 
 /**
  * NØRA Homepage
@@ -12,6 +14,10 @@ import { Link } from "wouter";
  */
 
 export default function Home() {
+  // The userAuth hooks provides authentication state
+  // To implement login/logout functionality, simply call logout() or redirect to getLoginUrl()
+  let { user, loading, error, isAuthenticated, logout } = useAuth();
+
   return (
     <div className="min-h-screen bg-white">
       {/* Navigation */}
@@ -36,9 +42,7 @@ export default function Home() {
               Bewertungen
             </a>
           </div>
-          <Button className="bg-gradient-to-r from-pink-400 to-pink-500 hover:from-pink-500 hover:to-pink-600 text-white">
-            Warenkorb
-          </Button>
+          <CartDrawer />
         </div>
       </nav>
 
