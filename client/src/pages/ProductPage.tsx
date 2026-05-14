@@ -67,19 +67,22 @@ export default function ProductPage() {
       return;
     }
 
+    // Calculate total pairs (bundle quantity * quantity)
+    const totalPairs = (selectedBundle?.quantity || 1) * quantity;
+
     addToCart(
       {
         id: product.id,
-        name: `${product.name} - ${selectedBundle?.name || "Single"}`,
+        name: `${product.name} - ${selectedBundle?.quantity || 1} Paar${(selectedBundle?.quantity || 1) > 1 ? 'e' : ''}`,
         price: bundlePrice,
-        variant: selectedVariant.type || "classic",
+        variant: `${selectedBundle?.quantity || 1} Paare`,
         color: selectedVariant.name,
         image: product.images[0],
       },
       quantity
     );
 
-    toast.success(`${quantity} x ${selectedVariant.name} wurde hinzugefügt.`);
+    toast.success(`${totalPairs} Paar ${selectedVariant.name} wurde hinzugefügt!`);
 
     // Reset quantity
     setQuantity(1);
