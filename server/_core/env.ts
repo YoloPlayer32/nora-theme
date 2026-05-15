@@ -7,4 +7,11 @@ export const ENV = {
   isProduction: process.env.NODE_ENV === "production",
   forgeApiUrl: process.env.BUILT_IN_FORGE_API_URL ?? "",
   forgeApiKey: process.env.BUILT_IN_FORGE_API_KEY ?? "",
+  shopifyStoreName: process.env.SHOPIFY_STORE_NAME ?? "",
+  shopifyApiKey: process.env.SHOPIFY_API_KEY ?? "",
+  shopifyAccessToken: process.env.SHOPIFY_ACCESS_TOKEN ?? "",
+  shopifyAdminToken: process.env.SHOPIFY_ADMIN_TOKEN ?? "",
+  shopifyCatalogApiKey: process.env.SHOPIFY_CATALOG_API_KEY ?? "",
 };
+
+export const env = ENV;
