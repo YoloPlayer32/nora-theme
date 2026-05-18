@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page_title }}</title>
   <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #1f2937; background: #fff; }
+  </style>
 </head>
 <body>
-  {% section 'header' %}
-  
   <main id="MainContent" class="content-for-layout">
     {{ content_for_layout }}
   </main>
-  
-  {% section 'footer' %}
   
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
 </body>
