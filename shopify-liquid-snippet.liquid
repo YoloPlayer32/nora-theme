@@ -1,0 +1,208 @@
+{% comment %}
+NØRA Premium Compression Socks - Shopify Liquid Snippet
+Version: 1.0
+Description: Embed the custom NØRA storefront into your Shopify theme
+Installation: Copy this entire code and paste it into a new Liquid snippet in Shopify Theme Editor
+{% endcomment %}
+
+<style>
+  .nora-storefront-container {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  .nora-storefront-iframe {
+    width: 100%;
+    height: 100vh;
+    border: none;
+    display: block;
+  }
+
+  .nora-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+  }
+
+  .nora-loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #e0e0e0;
+    border-top: 4px solid #d4a5a5;
+    border-radius: 50%;
+    animation: nora-spin 1s linear infinite;
+  }
+
+  @keyframes nora-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+
+  .nora-error {
+    padding: 40px 20px;
+    text-align: center;
+    background: #fff5f5;
+    color: #c53030;
+    border-radius: 8px;
+    margin: 20px;
+  }
+
+  .nora-error h2 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .nora-error p {
+    margin: 0;
+    font-size: 14px;
+  }
+</style>
+
+<div class="nora-storefront-container">
+  <div class="nora-loading">
+    <div class="nora-loading-spinner"></div>
+  </div>
+  
+  <iframe
+    id="nora-storefront-iframe"
+    class="nora-storefront-iframe"
+    src="https://norashop-jldxzykl.manus.space"
+    title="NØRA Premium Compression Socks Store"
+    allow="payment"
+    sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-presentation"
+  ></iframe>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  // Configuration
+  const CONFIG = {
+    STOREFRONT_URL: 'https://norashop-jldxzykl.manus.space',
+    IFRAME_ID: 'nora-storefront-iframe',
+    LOADING_CLASS: 'nora-loading',
+    CONTAINER_CLASS: 'nora-storefront-container'
+  };
+
+  // Initialize storefront
+  function initStorefront() {
+    const iframe = document.getElementById(CONFIG.IFRAME_ID);
+    const container = document.querySelector('.' + CONFIG.CONTAINER_CLASS);
+    
+    if (!iframe) {
+      console.error('NØRA Storefront: iFrame element not found');
+      return;
+    }
+
+    // Handle iframe load
+    iframe.addEventListener('load', function() {
+      const loading = container.querySelector('.' + CONFIG.LOADING_CLASS);
+      if (loading) {
+        loading.style.display = 'none';
+      }
+      console.log('NØRA Storefront loaded successfully');
+    });
+
+    // Handle iframe errors
+    iframe.addEventListener('error', function() {
+      console.error('NØRA Storefront: Failed to load storefront');
+      const loading = container.querySelector('.' + CONFIG.LOADING_CLASS);
+      if (loading) {
+        loading.innerHTML = `
+          <div class="nora-error">
+            <h2>Storefront konnte nicht geladen werden</h2>
+            <p>Bitte versuchen Sie es später erneut oder kontaktieren Sie den Support.</p>
+          </div>
+        `;
+      }
+    });
+
+    // Adjust iframe height for mobile
+    function adjustIframeHeight() {
+      if (window.innerWidth < 768) {
+        iframe.style.height = 'auto';
+        iframe.style.minHeight = '100vh';
+      } else {
+        iframe.style.height = '100vh';
+      }
+    }
+
+    adjustIframeHeight();
+    window.addEventListener('resize', adjustIframeHeight);
+
+    // Communication bridge for cart/order data
+    window.addEventListener('message', function(event) {
+      // Verify origin for security
+      if (!event.origin.includes('manus')) {
+        return;
+      }
+
+      const data = event.data;
+
+      // Handle cart updates
+      if (data.type === 'NORA_CART_UPDATE') {
+        console.log('Cart updated:', data.payload);
+        // You can use this to sync with Shopify cart if needed
+      }
+
+      // Handle order completion
+      if (data.type === 'NORA_ORDER_COMPLETE') {
+        console.log('Order completed:', data.payload);
+        // Track order event for analytics
+        if (window.Shopify && window.Shopify.analytics) {
+          window.Shopify.analytics.publish('purchase', {
+            currency: 'EUR',
+            value: data.payload.total,
+            items: data.payload.items
+          });
+        }
+      }
+
+      // Handle checkout initiation
+      if (data.type === 'NORA_CHECKOUT_START') {
+        console.log('Checkout started:', data.payload);
+      }
+    });
+  }
+
+  // Initialize when DOM is ready
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initStorefront);
+  } else {
+    initStorefront();
+  }
+})();
+</script>
+
+{% comment %}
+INSTALLATION INSTRUCTIONS:
+
+1. Go to Shopify Admin → Online Store → Themes
+2. Click "Edit code" on your active theme
+3. In the left sidebar, click "Add a new section"
+4. Name it "nora-storefront" (or any name you prefer)
+5. Copy ALL the code above (including <style> and <script> tags)
+6. Paste it into the new section file
+7. Save the file
+8. Go to your theme's main page template and add this section:
+   {% section 'nora-storefront' %}
+9. Save and publish
+
+FEATURES:
+✅ Responsive design (mobile & desktop)
+✅ Loading spinner while content loads
+✅ Error handling
+✅ Secure iframe sandbox
+✅ Analytics tracking
+✅ Message passing for cart/order data
+
+SUPPORT:
+For issues or customization, contact: support@nora-socks.de
+
+{% endcomment %}

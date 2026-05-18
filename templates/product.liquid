@@ -1,0 +1,262 @@
+<style>
+  .nora-product-section {
+    padding: 40px 20px;
+  }
+
+  .nora-product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nora-image-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nora-main-image {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #f3f4f6;
+  }
+
+  .nora-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .nora-thumbnail {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+  }
+
+  .nora-thumbnail:hover {
+    border-color: #ec4899;
+  }
+
+  .nora-thumbnail.active {
+    border-color: #ec4899;
+  }
+
+  .nora-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .nora-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .nora-product-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  .nora-product-description {
+    color: #6b7280;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .nora-price {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ec4899;
+    margin-bottom: 8px;
+  }
+
+  .nora-product-form {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 24px;
+  }
+
+  .nora-form-group {
+    margin-bottom: 24px;
+  }
+
+  .nora-form-label {
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .nora-form-select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .nora-form-input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .nora-btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+  }
+
+  .nora-btn-primary {
+    background: #ec4899;
+    color: white;
+  }
+
+  .nora-btn-primary:hover {
+    background: #db2777;
+  }
+
+  .nora-btn-primary:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+  }
+
+  .nora-trust-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .nora-badge {
+    text-align: center;
+  }
+
+  .nora-badge-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .nora-badge-text {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 768px) {
+    .nora-product-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .nora-product-title {
+      font-size: 28px;
+    }
+
+    .nora-trust-badges {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<section class="nora-product-section">
+  <div class="nora-product-grid">
+    <div class="nora-image-gallery">
+      {% if product.featured_image %}
+        <img id="mainImage" src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}" class="nora-main-image">
+      {% endif %}
+      
+      {% if product.images.size > 1 %}
+        <div class="nora-thumbnails">
+          {% for image in product.images limit: 4 %}
+            <button class="nora-thumbnail {% if forloop.first %}active{% endif %}" onclick="changeImage(this, '{{ image | image_url: width: 300 }}')">
+              <img src="{{ image | image_url: width: 150 }}" alt="Bild {{ forloop.index }}">
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="nora-product-info">
+      <div>
+        <h1 class="nora-product-title">{{ product.title }}</h1>
+        <p class="nora-product-description">{{ product.description }}</p>
+      </div>
+
+      <form id="product-form" action="/cart/add" method="post" class="nora-product-form">
+        
+        {% if product.variants.size > 1 %}
+          <div class="nora-form-group">
+            <label class="nora-form-label">Variante:</label>
+            <select name="id" class="nora-form-select" required>
+              {% for variant in product.variants %}
+                <option value="{{ variant.id }}">{{ variant.title }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% else %}
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+        {% endif %}
+
+        <div class="nora-price">
+          {% if product.available %}
+            {{ product.price | money }}
+          {% else %}
+            Ausverkauft
+          {% endif %}
+        </div>
+
+        <div class="nora-form-group">
+          <label class="nora-form-label">Menge:</label>
+          <input type="number" name="quantity" value="1" min="1" class="nora-form-input">
+        </div>
+
+        <button type="submit" class="nora-btn nora-btn-primary" {% unless product.available %}disabled{% endunless %}>
+          {% if product.available %}
+            In den Warenkorb
+          {% else %}
+            Ausverkauft
+          {% endif %}
+        </button>
+
+      </form>
+
+      <div class="nora-trust-badges">
+        <div class="nora-badge">
+          <div class="nora-badge-icon">🛡️</div>
+          <div class="nora-badge-text">60-Tage Garantie</div>
+        </div>
+        <div class="nora-badge">
+          <div class="nora-badge-icon">📞</div>
+          <div class="nora-badge-text">24/7 Support</div>
+        </div>
+        <div class="nora-badge">
+          <div class="nora-badge-icon">🚚</div>
+          <div class="nora-badge-text">Kostenlos ab €50</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function changeImage(btn, src) {
+    document.getElementById('mainImage').src = src;
+    document.querySelectorAll('.nora-thumbnail').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>

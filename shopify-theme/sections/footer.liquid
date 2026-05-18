@@ -1,0 +1,85 @@
+<style>
+  .nora-footer {
+    background: #1f2937;
+    color: white;
+    padding: 60px 20px 20px;
+  }
+
+  .nora-footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .nora-footer-section h3 {
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .nora-footer-section ul {
+    list-style: none;
+  }
+
+  .nora-footer-section li {
+    margin-bottom: 8px;
+  }
+
+  .nora-footer-section a {
+    color: #d1d5db;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nora-footer-section a:hover {
+    color: white;
+  }
+
+  .nora-footer-bottom {
+    border-top: 1px solid #374151;
+    padding-top: 20px;
+    text-align: center;
+    color: #d1d5db;
+    font-size: 14px;
+  }
+</style>
+
+<footer class="nora-footer">
+  <div class="nora-footer-content">
+    <div class="nora-footer-section">
+      <h3>Über NØRA</h3>
+      <ul>
+        <li><a href="/pages/about">Über uns</a></li>
+        <li><a href="/pages/mission">Unsere Mission</a></li>
+        <li><a href="/pages/sustainability">Nachhaltigkeit</a></li>
+      </ul>
+    </div>
+    <div class="nora-footer-section">
+      <h3>Support</h3>
+      <ul>
+        <li><a href="/pages/contact">Kontakt</a></li>
+        <li><a href="/pages/faq">FAQ</a></li>
+        <li><a href="/pages/shipping">Versand</a></li>
+      </ul>
+    </div>
+    <div class="nora-footer-section">
+      <h3>Rechtliches</h3>
+      <ul>
+        <li><a href="/policies/privacy-policy">Datenschutz</a></li>
+        <li><a href="/policies/terms-of-service">AGB</a></li>
+        <li><a href="/policies/refund-policy">Rückgabe</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nora-footer-bottom">
+    <p>&copy; 2026 NØRA Premium Compression Socks. Alle Rechte vorbehalten.</p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer"
+}
+{% endschema %}

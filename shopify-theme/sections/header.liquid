@@ -1,0 +1,87 @@
+<style>
+  .nora-header {
+    background: white;
+    border-bottom: 1px solid #f3f4f6;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .nora-header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nora-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: #1f2937;
+  }
+
+  .nora-logo-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+  }
+
+  .nora-logo-text {
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  .nora-nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .nora-nav-link {
+    text-decoration: none;
+    color: #1f2937;
+    transition: color 0.3s;
+    font-size: 14px;
+  }
+
+  .nora-nav-link:hover {
+    color: #ec4899;
+  }
+
+  .nora-cart-icon {
+    font-size: 20px;
+    cursor: pointer;
+  }
+</style>
+
+<header class="nora-header">
+  <div class="nora-header-content">
+    <a href="/" class="nora-logo">
+      <div class="nora-logo-circle">Ø</div>
+      <span class="nora-logo-text">NØRA</span>
+    </a>
+    <nav class="nora-nav-links">
+      <a href="/collections/all" class="nora-nav-link">Shop</a>
+      <a href="/pages/about" class="nora-nav-link">Über uns</a>
+      <a href="/cart" class="nora-nav-link nora-cart-icon">🛒</a>
+    </nav>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header"
+}
+{% endschema %}

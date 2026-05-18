@@ -1,0 +1,926 @@
+{% comment %}
+NØRA Premium Collection - Produktseite Liquid Code
+Basierend auf der Website-Version vom 13.5.2026 um 16:10 Uhr
+Features: Farbauswahl, Größenauswahl, Bundle-Optionen, Bildgalerie, FAQ, Vergleichstabelle
+{% endcomment %}
+
+<style>
+  :root {
+    --nora-primary: #ec4899;
+    --nora-text: #1f2937;
+    --nora-text-light: #6b7280;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--nora-text);
+    background: #ffffff;
+  }
+
+  .nora-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Navigation */
+  .nora-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #f3f4f6;
+    padding: 0 20px;
+  }
+
+  .nora-nav-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nora-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--nora-text);
+  }
+
+  .nora-logo-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f472b6 0%, #ec4899 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    font-size: 20px;
+  }
+
+  .nora-logo-text {
+    font-size: 24px;
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .nora-nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .nora-nav-link {
+    text-decoration: none;
+    color: var(--nora-text);
+    transition: color 0.3s;
+    font-size: 14px;
+  }
+
+  .nora-nav-link:hover {
+    color: var(--nora-primary);
+  }
+
+  .nora-back-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--nora-text);
+    font-size: 18px;
+    padding: 8px;
+  }
+
+  /* Product Section */
+  .nora-product-section {
+    padding: 40px 20px;
+  }
+
+  .nora-product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* Image Gallery */
+  .nora-image-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .nora-main-image {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #f3f4f6;
+  }
+
+  .nora-thumbnails {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+
+  .nora-thumbnail {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    background: #f3f4f6;
+  }
+
+  .nora-thumbnail:hover {
+    border-color: var(--nora-primary);
+  }
+
+  .nora-thumbnail.active {
+    border-color: var(--nora-primary);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.1);
+  }
+
+  .nora-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Product Info */
+  .nora-product-info {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .nora-product-header {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 24px;
+  }
+
+  .nora-product-title {
+    font-size: 36px;
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+  }
+
+  .nora-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .nora-stars {
+    display: flex;
+    gap: 4px;
+    font-size: 18px;
+    color: #fbbf24;
+  }
+
+  .nora-product-description {
+    color: var(--nora-text-light);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* Variant Selection */
+  .nora-variant-group {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 24px;
+  }
+
+  .nora-variant-label {
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .nora-variant-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nora-variant-option {
+    padding: 10px 16px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .nora-variant-option:hover {
+    border-color: var(--nora-primary);
+    background: #fce4ec;
+  }
+
+  .nora-variant-option.active {
+    border-color: var(--nora-primary);
+    background: var(--nora-primary);
+    color: white;
+  }
+
+  .nora-color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #e5e7eb;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .nora-color-swatch:hover {
+    border-color: var(--nora-primary);
+    transform: scale(1.1);
+  }
+
+  .nora-color-swatch.active {
+    border-color: var(--nora-primary);
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.2);
+  }
+
+  /* Bundle Selection */
+  .nora-bundle-section {
+    background: #fce4ec;
+    padding: 24px;
+    border-radius: 12px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 24px;
+  }
+
+  .nora-bundle-title {
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+
+  .nora-bundle-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }
+
+  .nora-bundle-option {
+    padding: 12px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-align: center;
+  }
+
+  .nora-bundle-option:hover {
+    border-color: var(--nora-primary);
+  }
+
+  .nora-bundle-option.active {
+    border-color: var(--nora-primary);
+    background: white;
+    box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.2);
+  }
+
+  .nora-bundle-quantity {
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  .nora-bundle-price {
+    color: var(--nora-primary);
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .nora-bundle-savings {
+    color: #16a34a;
+    font-size: 12px;
+  }
+
+  /* Price & CTA */
+  .nora-price-section {
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 24px;
+  }
+
+  .nora-price {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--nora-primary);
+    margin-bottom: 8px;
+  }
+
+  .nora-price-note {
+    color: var(--nora-text-light);
+    font-size: 14px;
+  }
+
+  .nora-cta-buttons {
+    display: flex;
+    gap: 12px;
+  }
+
+  .nora-btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .nora-btn-primary {
+    background: var(--nora-primary);
+    color: white;
+    flex: 1;
+  }
+
+  .nora-btn-primary:hover {
+    background: #db2777;
+    transform: translateY(-2px);
+  }
+
+  .nora-btn-secondary {
+    background: white;
+    color: var(--nora-text);
+    border: 2px solid #e5e7eb;
+    width: 60px;
+  }
+
+  .nora-btn-secondary:hover {
+    border-color: var(--nora-primary);
+    background: #fce4ec;
+  }
+
+  /* Trust Badges */
+  .nora-trust-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .nora-badge {
+    text-align: center;
+  }
+
+  .nora-badge-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .nora-badge-text {
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Benefits Section */
+  .nora-benefits {
+    padding: 80px 20px;
+    background: #fafafa;
+  }
+
+  .nora-benefits-title {
+    font-size: 36px;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .nora-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nora-benefit-item {
+    background: white;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  }
+
+  .nora-benefit-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+  }
+
+  .nora-benefit-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .nora-benefit-text {
+    color: var(--nora-text-light);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* Comparison Table */
+  .nora-comparison {
+    padding: 80px 20px;
+  }
+
+  .nora-comparison-title {
+    font-size: 36px;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .nora-comparison-table {
+    max-width: 1000px;
+    margin: 0 auto;
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  .nora-comparison-table th,
+  .nora-comparison-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .nora-comparison-table th {
+    background: #f9fafb;
+    font-weight: 600;
+  }
+
+  .nora-comparison-table tr:hover {
+    background: #fafafa;
+  }
+
+  .nora-check {
+    color: #16a34a;
+    font-weight: bold;
+  }
+
+  .nora-cross {
+    color: #dc2626;
+    font-weight: bold;
+  }
+
+  /* FAQ Section */
+  .nora-faq {
+    padding: 80px 20px;
+    background: #fafafa;
+  }
+
+  .nora-faq-title {
+    font-size: 36px;
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .nora-faq-items {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .nora-faq-item {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .nora-faq-question {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    cursor: pointer;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s;
+  }
+
+  .nora-faq-question:hover {
+    background: #f9fafb;
+  }
+
+  .nora-faq-answer {
+    padding: 20px;
+    background: #f9fafb;
+    color: var(--nora-text-light);
+    display: none;
+  }
+
+  .nora-faq-answer.active {
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nora-product-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .nora-product-title {
+      font-size: 28px;
+    }
+
+    .nora-cta-buttons {
+      flex-direction: column;
+    }
+
+    .nora-btn-secondary {
+      width: 100%;
+    }
+
+    .nora-trust-badges {
+      grid-template-columns: 1fr;
+    }
+
+    .nora-comparison-table {
+      font-size: 14px;
+    }
+
+    .nora-comparison-table th,
+    .nora-comparison-table td {
+      padding: 12px;
+    }
+  }
+</style>
+
+<div id="nora-app">
+  <!-- Navigation -->
+  <nav class="nora-nav">
+    <div class="nora-nav-content">
+      <button class="nora-back-btn" onclick="window.history.back();">← Zurück</button>
+      <a href="/" class="nora-logo">
+        <div class="nora-logo-circle">Ø</div>
+        <span class="nora-logo-text">NØRA</span>
+      </a>
+      <div style="width: 60px;"></div>
+    </div>
+  </nav>
+
+  <!-- Product Section -->
+  <section class="nora-product-section">
+    <div class="nora-product-grid">
+      <!-- Image Gallery -->
+      <div class="nora-image-gallery">
+        <img id="mainImage" src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-classic-hero-aTZGbnHkqPEmtqUaazY7oV.webp" alt="NØRA Premium Collection" class="nora-main-image">
+        <div class="nora-thumbnails">
+          <button class="nora-thumbnail active" onclick="changeImage(this, 'https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-classic-hero-aTZGbnHkqPEmtqUaazY7oV.webp')">
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-classic-hero-aTZGbnHkqPEmtqUaazY7oV.webp" alt="Bild 1">
+          </button>
+          <button class="nora-thumbnail" onclick="changeImage(this, 'https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-all-Xd8atYvqCxqcidwWY8GSgR.webp')">
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-product-flat-lay-all-Xd8atYvqCxqcidwWY8GSgR.webp" alt="Bild 2">
+          </button>
+          <button class="nora-thumbnail" onclick="changeImage(this, 'https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-bamboo-travel-khWw7x6AxVAKPMfkueZCHD.webp')">
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-bamboo-travel-khWw7x6AxVAKPMfkueZCHD.webp" alt="Bild 3">
+          </button>
+          <button class="nora-thumbnail" onclick="changeImage(this, 'https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-toeless-office-AxxgGNfrimBdrg5h5cY6Rj.webp')">
+            <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663650326170/JLDXzykL54wWqkXXA3f47r/nora-toeless-office-AxxgGNfrimBdrg5h5cY6Rj.webp" alt="Bild 4">
+          </button>
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="nora-product-info">
+        <!-- Header -->
+        <div class="nora-product-header">
+          <h1 class="nora-product-title">NØRA Premium Collection</h1>
+          <div class="nora-rating">
+            <div class="nora-stars">★★★★★</div>
+            <span><strong>4.8/5</strong> • 34.800+ Bewertungen</span>
+          </div>
+          <p class="nora-product-description">Wähle zwischen einer Vielfalt von Farben der Classic Full Socks. Mit Premium-Kompression und garantiertem Komfort.</p>
+        </div>
+
+        <!-- Bundle Selection -->
+        <div class="nora-bundle-section">
+          <label class="nora-bundle-title">Wählen Sie Ihre Menge:</label>
+          <div class="nora-bundle-options">
+            <button class="nora-bundle-option active" onclick="selectBundle(this, 1, 44.99)">
+              <div class="nora-bundle-quantity">1 Paar</div>
+              <div class="nora-bundle-price">€44,99</div>
+            </button>
+            <button class="nora-bundle-option" onclick="selectBundle(this, 3, 99.99)">
+              <div class="nora-bundle-quantity">3 Paare</div>
+              <div class="nora-bundle-price">€99,99</div>
+              <div class="nora-bundle-savings">-€34,98</div>
+            </button>
+            <button class="nora-bundle-option" onclick="selectBundle(this, 5, 149.99)">
+              <div class="nora-bundle-quantity">5 Paare</div>
+              <div class="nora-bundle-price">€149,99</div>
+              <div class="nora-bundle-savings">-€74,96</div>
+            </button>
+            <button class="nora-bundle-option" onclick="selectBundle(this, 8, 249.99)">
+              <div class="nora-bundle-quantity">8 Paare</div>
+              <div class="nora-bundle-price">€249,99</div>
+              <div class="nora-bundle-savings">-€109,93</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Color Selection -->
+        <div class="nora-variant-group">
+          <label class="nora-variant-label">Farbe:</label>
+          <div class="nora-variant-options">
+            <button class="nora-variant-option active" onclick="selectColor(this, 'Soft Pink')">Soft Pink</button>
+            <button class="nora-variant-option" onclick="selectColor(this, 'Navy Blue')">Navy Blue</button>
+            <button class="nora-variant-option" onclick="selectColor(this, 'Sage Green')">Sage Green</button>
+            <button class="nora-variant-option" onclick="selectColor(this, 'Charcoal')">Charcoal</button>
+            <button class="nora-variant-option" onclick="selectColor(this, 'Cream')">Cream</button>
+          </div>
+        </div>
+
+        <!-- Size Selection -->
+        <div class="nora-variant-group">
+          <label class="nora-variant-label">Größe:</label>
+          <div class="nora-variant-options">
+            <button class="nora-variant-option active" onclick="selectSize(this, 'XS-S')">XS-S</button>
+            <button class="nora-variant-option" onclick="selectSize(this, 'S-M')">S-M</button>
+            <button class="nora-variant-option" onclick="selectSize(this, 'M-L')">M-L</button>
+            <button class="nora-variant-option" onclick="selectSize(this, 'L-XL')">L-XL</button>
+          </div>
+        </div>
+
+        <!-- Price & CTA -->
+        <div class="nora-price-section">
+          <div class="nora-price" id="productPrice">€44,99</div>
+          <p class="nora-price-note">Kostenloser Versand ab €50</p>
+        </div>
+
+        <!-- CTA Buttons -->
+        <div class="nora-cta-buttons">
+          <button class="nora-btn nora-btn-primary" onclick="addToCart()">
+            🛒 In den Warenkorb
+          </button>
+          <button class="nora-btn nora-btn-secondary" onclick="toggleWishlist(this)">❤️</button>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="nora-trust-badges">
+          <div class="nora-badge">
+            <div class="nora-badge-icon">🛡️</div>
+            <div class="nora-badge-text">60-Tage Garantie</div>
+          </div>
+          <div class="nora-badge">
+            <div class="nora-badge-icon">📞</div>
+            <div class="nora-badge-text">24/7 Support</div>
+          </div>
+          <div class="nora-badge">
+            <div class="nora-badge-icon">🚚</div>
+            <div class="nora-badge-text">Kostenlos ab €50</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section class="nora-benefits">
+    <div class="nora-container">
+      <h2 class="nora-benefits-title">Warum NØRA Premium Collection?</h2>
+      <div class="nora-benefits-grid">
+        <div class="nora-benefit-item">
+          <div class="nora-benefit-icon">❤️</div>
+          <div class="nora-benefit-title">Reduziert Schwellungen</div>
+          <div class="nora-benefit-text">Ab Tag 1 spürbare Erleichterung bei geschwollenen Beinen</div>
+        </div>
+        <div class="nora-benefit-item">
+          <div class="nora-benefit-icon">🚚</div>
+          <div class="nora-benefit-title">Verbessert Durchblutung</div>
+          <div class="nora-benefit-text">Graduierte Kompression für optimale Blutflussstimulation</div>
+        </div>
+        <div class="nora-benefit-item">
+          <div class="nora-benefit-icon">🛡️</div>
+          <div class="nora-benefit-title">Ganztägiger Komfort</div>
+          <div class="nora-benefit-text">Sanfte Kompression, die sich anfühlt wie eine Umarmung</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="nora-comparison">
+    <div class="nora-container">
+      <h2 class="nora-comparison-title">Vergleich: NØRA vs. Normale Socken</h2>
+      <table class="nora-comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th style="text-align: center;">NØRA</th>
+            <th style="text-align: center;">Normale Socken</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Graduierte Kompression</td>
+            <td style="text-align: center;"><span class="nora-check">✓</span></td>
+            <td style="text-align: center;"><span class="nora-cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Reduziert Schwellungen</td>
+            <td style="text-align: center;"><span class="nora-check">✓</span></td>
+            <td style="text-align: center;"><span class="nora-cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Verbessert Durchblutung</td>
+            <td style="text-align: center;"><span class="nora-check">✓</span></td>
+            <td style="text-align: center;"><span class="nora-cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Ganztägiger Komfort</td>
+            <td style="text-align: center;"><span class="nora-check">✓</span></td>
+            <td style="text-align: center;"><span class="nora-cross">✗</span></td>
+          </tr>
+          <tr>
+            <td>Feuchtigkeitsableitend</td>
+            <td style="text-align: center;"><span class="nora-check">✓</span></td>
+            <td style="text-align: center;"><span class="nora-check">✓</span></td>
+          </tr>
+          <tr>
+            <td>Langlebig</td>
+            <td style="text-align: center;"><span class="nora-check">✓</span></td>
+            <td style="text-align: center;"><span class="nora-cross">✗</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="nora-faq">
+    <div class="nora-container">
+      <h2 class="nora-faq-title">Häufig gestellte Fragen</h2>
+      <div class="nora-faq-items">
+        <div class="nora-faq-item">
+          <div class="nora-faq-question" onclick="toggleFaq(this)">
+            <span>Wie lange dauert es, bis ich Ergebnisse sehe?</span>
+            <span>+</span>
+          </div>
+          <div class="nora-faq-answer">
+            <p>Die meisten Kundinnen berichten von sofortiger Erleichterung bei Schwellungen und müden Beinen. Nach einer Woche regelmäßiger Nutzung spüren Sie den vollen Effekt.</p>
+          </div>
+        </div>
+
+        <div class="nora-faq-item">
+          <div class="nora-faq-question" onclick="toggleFaq(this)">
+            <span>Welche Größe sollte ich wählen?</span>
+            <span>+</span>
+          </div>
+          <div class="nora-faq-answer">
+            <p>Wählen Sie Ihre Größe basierend auf Ihrer Schuhgröße. XS-S für Größe 35-37, S-M für 38-40, M-L für 41-43, L-XL für 44-46.</p>
+          </div>
+        </div>
+
+        <div class="nora-faq-item">
+          <div class="nora-faq-question" onclick="toggleFaq(this)">
+            <span>Kann ich die Socken jeden Tag tragen?</span>
+            <span>+</span>
+          </div>
+          <div class="nora-faq-answer">
+            <p>Ja! NØRA Socken sind für den täglichen Gebrauch konzipiert. Sie können sie den ganzen Tag tragen und werden sich nach wenigen Stunden an den Komfort gewöhnt haben.</p>
+          </div>
+        </div>
+
+        <div class="nora-faq-item">
+          <div class="nora-faq-question" onclick="toggleFaq(this)">
+            <span>Gibt es eine Rückgabegarantie?</span>
+            <span>+</span>
+          </div>
+          <div class="nora-faq-answer">
+            <p>Ja! Wir bieten eine 60-Tage-Geld-zurück-Garantie. Wenn Sie nicht zufrieden sind, erstatten wir Ihnen den vollen Betrag.</p>
+          </div>
+        </div>
+
+        <div class="nora-faq-item">
+          <div class="nora-faq-question" onclick="toggleFaq(this)">
+            <span>Wie pflege ich meine NØRA Socken?</span>
+            <span>+</span>
+          </div>
+          <div class="nora-faq-answer">
+            <p>Waschen Sie die Socken in kaltem Wasser mit ähnlichen Farben. Trocknen Sie sie an der Luft, um die Elastizität zu erhalten. Vermeiden Sie Bleichmittel und den Trockner.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  let selectedColor = 'Soft Pink';
+  let selectedSize = 'XS-S';
+  let selectedQuantity = 1;
+  let selectedPrice = 44.99;
+
+  function changeImage(btn, src) {
+    document.getElementById('mainImage').src = src;
+    document.querySelectorAll('.nora-thumbnail').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function selectColor(btn, color) {
+    selectedColor = color;
+    document.querySelectorAll('.nora-variant-options')[0].querySelectorAll('.nora-variant-option').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function selectSize(btn, size) {
+    selectedSize = size;
+    document.querySelectorAll('.nora-variant-options')[1].querySelectorAll('.nora-variant-option').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  function selectBundle(btn, quantity, price) {
+    selectedQuantity = quantity;
+    selectedPrice = price;
+    document.querySelectorAll('.nora-bundle-option').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('productPrice').textContent = '€' + price.toFixed(2);
+  }
+
+  function addToCart() {
+    alert(`✅ Hinzugefügt zum Warenkorb:\n\n${selectedQuantity} Paar NØRA Socken\nFarbe: ${selectedColor}\nGröße: ${selectedSize}\nPreis: €${selectedPrice.toFixed(2)}`);
+  }
+
+  function toggleWishlist(btn) {
+    btn.style.opacity = btn.style.opacity === '0.5' ? '1' : '0.5';
+  }
+
+  function toggleFaq(question) {
+    const answer = question.nextElementSibling;
+    const icon = question.querySelector('span:last-child');
+    
+    document.querySelectorAll('.nora-faq-answer').forEach(a => {
+      if (a !== answer) a.classList.remove('active');
+    });
+    
+    document.querySelectorAll('.nora-faq-question').forEach(q => {
+      if (q !== question) q.querySelector('span:last-child').textContent = '+';
+    });
+    
+    answer.classList.toggle('active');
+    icon.textContent = answer.classList.contains('active') ? '−' : '+';
+  }
+</script>
+
+================================================================================
+INSTALLATION IN SHOPIFY:
+
+1. Gehen Sie zu: Shopify Admin → Online Store → Themes
+2. Klicken Sie: "Edit code"
+3. Klicken Sie: "Add a new section"
+4. Name: "nora-product-page"
+5. KOPIEREN Sie den kompletten Code oben
+6. FÜGEN Sie ihn in die neue Sektion ein
+7. Klicken Sie: "Save"
+8. Erstellen Sie ein neues Produkt in Shopify mit dem Handle: "nora-premium-collection"
+9. Fügen Sie die Sektion "nora-product-page" zu diesem Produkt hinzu
+10. Klicken Sie: "Save" und "Publish"
+
+FERTIG! ✅
+
+Features:
+✅ Bildgalerie mit 4 Bildern
+✅ Farbauswahl (5 Farben)
+✅ Größenauswahl (4 Größen)
+✅ Bundle-Optionen (1, 3, 5, 8 Paare)
+✅ Dynamische Preisanpassung
+✅ "In den Warenkorb" Button
+✅ Trust Badges (60-Tage Garantie, 24/7 Support, Kostenlos ab €50)
+✅ Benefits Section
+✅ Vergleichstabelle
+✅ FAQ Section (interaktiv)
+✅ Responsive Design
+
+Support: support@nora-socks.de
+================================================================================

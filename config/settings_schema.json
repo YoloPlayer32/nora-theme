@@ -1,0 +1,20 @@
+[
+  {
+    "name": "theme_info",
+    "theme": {
+      "name": "NØRA Premium Store",
+      "id": 123456789
+    }
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "primary_color",
+        "label": "Primary Color",
+        "default": "#ec4899"
+      }
+    ]
+  }
+]

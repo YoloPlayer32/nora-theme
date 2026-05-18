@@ -1,0 +1,40 @@
+CREATE TABLE `orderItems` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`orderId` int NOT NULL,
+	`productId` varchar(255) NOT NULL,
+	`productName` varchar(255) NOT NULL,
+	`productHandle` varchar(255),
+	`quantity` int NOT NULL,
+	`price` int NOT NULL,
+	`total` int NOT NULL,
+	`color` varchar(100),
+	`size` varchar(100),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	CONSTRAINT `orderItems_id` PRIMARY KEY(`id`)
+);
+--> statement-breakpoint
+CREATE TABLE `orders` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`userId` int,
+	`email` varchar(320) NOT NULL,
+	`firstName` varchar(100) NOT NULL,
+	`lastName` varchar(100) NOT NULL,
+	`phone` varchar(20),
+	`shippingAddress` text NOT NULL,
+	`shippingCity` varchar(100) NOT NULL,
+	`shippingPostalCode` varchar(20) NOT NULL,
+	`shippingCountry` varchar(100) NOT NULL,
+	`shippingMethod` varchar(100) NOT NULL,
+	`shippingCost` int NOT NULL,
+	`subtotal` int NOT NULL,
+	`tax` int NOT NULL DEFAULT 0,
+	`total` int NOT NULL,
+	`paymentMethod` varchar(50) NOT NULL,
+	`paymentStatus` enum('pending','completed','failed','refunded') NOT NULL DEFAULT 'pending',
+	`stripePaymentIntentId` varchar(255),
+	`status` enum('pending','processing','shipped','delivered','cancelled') NOT NULL DEFAULT 'pending',
+	`shopifyOrderId` varchar(255),
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `orders_id` PRIMARY KEY(`id`)
+);

@@ -1,0 +1,227 @@
+<style>
+  .nora-hero {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8b4c8 100%);
+    padding: 100px 20px;
+    text-align: center;
+  }
+
+  .nora-hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .nora-hero-title {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #1f2937;
+  }
+
+  .nora-hero-subtitle {
+    font-size: 20px;
+    color: #6b7280;
+    margin-bottom: 30px;
+  }
+
+  .nora-hero-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .nora-btn {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .nora-btn-primary {
+    background: #ec4899;
+    color: white;
+  }
+
+  .nora-btn-primary:hover {
+    background: #db2777;
+  }
+
+  .nora-btn-secondary {
+    background: white;
+    color: #ec4899;
+    border: 2px solid #ec4899;
+  }
+
+  .nora-btn-secondary:hover {
+    background: #fce4ec;
+  }
+
+  .nora-products {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .nora-products-title {
+    font-size: 36px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 48px;
+  }
+
+  .nora-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .nora-product-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s;
+  }
+
+  .nora-product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .nora-product-image {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    background: #f3f4f6;
+  }
+
+  .nora-product-info {
+    padding: 20px;
+  }
+
+  .nora-product-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .nora-product-price {
+    color: #ec4899;
+    font-weight: bold;
+    margin-bottom: 12px;
+  }
+
+  .nora-product-link {
+    display: inline-block;
+    padding: 10px 16px;
+    background: #ec4899;
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+  }
+
+  .nora-product-link:hover {
+    background: #db2777;
+  }
+
+  .nora-benefits {
+    background: #fafafa;
+    padding: 80px 20px;
+  }
+
+  .nora-benefits-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+  }
+
+  .nora-benefit-item {
+    text-align: center;
+  }
+
+  .nora-benefit-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+
+  .nora-benefit-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .nora-benefit-text {
+    color: #6b7280;
+    font-size: 14px;
+  }
+
+  @media (max-width: 768px) {
+    .nora-hero-title {
+      font-size: 32px;
+    }
+
+    .nora-hero-subtitle {
+      font-size: 16px;
+    }
+
+    .nora-products-title {
+      font-size: 28px;
+    }
+  }
+</style>
+
+<div class="nora-hero">
+  <div class="nora-hero-content">
+    <h1 class="nora-hero-title">Leichte Beine. Mehr Energie. Jeden Tag.</h1>
+    <p class="nora-hero-subtitle">NØRA Premium Compression Socks - Entwickelt für maximale Effektivität</p>
+    <div class="nora-hero-buttons">
+      <a href="/collections/all" class="nora-btn nora-btn-primary">Jetzt entdecken</a>
+      <a href="#products" class="nora-btn nora-btn-secondary">Mehr erfahren</a>
+    </div>
+  </div>
+</div>
+
+<section class="nora-products" id="products">
+  <h2 class="nora-products-title">NØRA Premium Collection</h2>
+  <div class="nora-products-grid">
+    {% for product in collections.all.products limit: 4 %}
+      <div class="nora-product-card">
+        {% if product.featured_image %}
+          <img src="{{ product.featured_image | image_url: width: 300 }}" alt="{{ product.title }}" class="nora-product-image">
+        {% endif %}
+        <div class="nora-product-info">
+          <h3 class="nora-product-title">{{ product.title }}</h3>
+          <p class="nora-product-price">{{ product.price | money }}</p>
+          <a href="{{ product.url }}" class="nora-product-link">Jetzt entdecken</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="nora-benefits">
+  <div class="nora-benefits-content">
+    <div class="nora-benefit-item">
+      <div class="nora-benefit-icon">❤️</div>
+      <h3 class="nora-benefit-title">Reduziert Schwellungen</h3>
+      <p class="nora-benefit-text">Ab Tag 1 spürbare Erleichterung bei geschwollenen Beinen</p>
+    </div>
+    <div class="nora-benefit-item">
+      <div class="nora-benefit-icon">🚚</div>
+      <h3 class="nora-benefit-title">Verbessert Durchblutung</h3>
+      <p class="nora-benefit-text">Graduierte Kompression für optimale Blutflussstimulation</p>
+    </div>
+    <div class="nora-benefit-item">
+      <div class="nora-benefit-icon">🛡️</div>
+      <h3 class="nora-benefit-title">Ganztägiger Komfort</h3>
+      <p class="nora-benefit-text">Sanfte Kompression, die sich anfühlt wie eine Umarmung</p>
+    </div>
+  </div>
+</section>
