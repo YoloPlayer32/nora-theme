@@ -5,15 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page_title }}</title>
   <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color: #1f2937; background: #fff; }
-  </style>
 </head>
 <body>
-  <main id="MainContent" class="content-for-layout">
+  <header class="nora-header">
+    <div class="nora-header-content">
+      <a href="/" class="nora-logo">
+        <div class="nora-logo-circle">Ø</div>
+        <span class="nora-logo-text">NØRA</span>
+      </a>
+      <nav class="nora-nav-links">
+        <a href="/collections/all" class="nora-nav-link">Shop</a>
+        <a href="/cart" class="nora-nav-link">🛒</a>
+      </nav>
+    </div>
+  </header>
+  
+  <main id="MainContent">
     {{ content_for_layout }}
   </main>
+  
+  <footer class="nora-footer">
+    <div class="nora-footer-content">
+      <p>&copy; 2026 NØRA Premium Compression Socks. Alle Rechte vorbehalten.</p>
+    </div>
+  </footer>
   
   <script src="{{ 'theme.js' | asset_url }}" defer></script>
 </body>
